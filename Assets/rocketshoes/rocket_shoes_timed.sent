@@ -1,0 +1,8 @@
+{
+  "Prefab": "rocketshoes/rocket_shoes_timed.prefab",
+  "Title": "Rocket Shoes (Timed)",
+  "Description": "Fly until the timer runs out. Hold C on it to tune it first.",
+  "Category": "Fun",
+  "__references": [],
+  "__version": 0
+}

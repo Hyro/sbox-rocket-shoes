@@ -1,0 +1,8 @@
+{
+  "Prefab": "rocketshoes/rocket_shoes_fuel.prefab",
+  "Title": "Rocket Shoes (Fuel)",
+  "Description": "Fuel drains while you fly and refills on the ground. Hold C on it to tune it first.",
+  "Category": "Fun",
+  "__references": [],
+  "__version": 0
+}
