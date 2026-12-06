@@ -2,6 +2,8 @@
 
 # Rocket Shoes
 
+**[Get it on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851710895)**
+
 Rocket shoes for [s&box](https://store.steampowered.com/app/590830) ([sbox.game](https://sbox.game)) Sandbox mode. Three pairs are in the spawn menu under Fun:
 Rocket Shoes, Rocket Shoes (Fuel) and Rocket Shoes (Timed).
 
@@ -39,10 +41,15 @@ Developers and agents: see [AGENTS.md](AGENTS.md).
 
 ## Credits
 
-Code and prefabs are under the MIT licence, see [LICENSE](LICENSE). The stock s&box assets used (the trainers model and the thruster effect) belong to Facepunch.
+- Made by [Hyro](https://github.com/Hyro)
+- Original idea: [Rocket Boots](https://steamcommunity.com/sharedfiles/filedetails/?id=237544369) for Garry's Mod by [Whiterabbit](https://steamcommunity.com/id/wh1t3rabbit)
+- Trainers model and thruster effect: stock s&box assets by Facepunch
+- Maps in the screenshots:
+  - [Construct](https://sbox.game/facepunch/construct) by Facepunch
+  - [Big City](https://sbox.game/softsplit/gm_bigcity) by Softsplit, based on the original gm_bigcity by Bigwig
+  - [Rooftops 2026](https://steamcommunity.com/sharedfiles/filedetails/?id=3819548024) by [youmenow1](https://steamcommunity.com/id/youmenow1)
+  - [Rp Downtown 3T](https://steamcommunity.com/sharedfiles/filedetails/?id=3834411495) by [Mi.ke](https://steamcommunity.com/id/jokerthanos)
 
-Made by Hyro: https://github.com/Hyro
+## Licence
 
-Original idea: "Rocket Boots" for Garry's Mod, https://steamcommunity.com/sharedfiles/filedetails/?id=237544369, by Whiterabbit, https://steamcommunity.com/id/wh1t3rabbit
-
-Screenshots: [Construct](https://sbox.game/facepunch/construct) by Facepunch, [Big City](https://sbox.game/softsplit/gm_bigcity) by Softsplit (based on the original gm_bigcity by Bigwig).
+Code and prefabs are MIT licensed, see [LICENSE](LICENSE).
