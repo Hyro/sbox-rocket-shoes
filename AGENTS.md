@@ -37,12 +37,12 @@ Rocket Shoes: an [s&box](https://store.steampowered.com/app/590830) ([sbox.game]
 - Change a default or range: the attribute and default on `RocketShoesPickup`, the worn default on `RocketShoes`, the `Sane` arguments in `GiveTo`, the prefabs, and the README table.
 - Add a variant: duplicate a pickup prefab and its `.sent` in the editor, then set mode, name, defaults and an icon.
 - From code, on the host: `RocketShoes.GiveTo( player, pickup )` (leaves the pickup alone) and `RocketShoes.RemoveFrom( player )`.
-- Publishing: before each publish copy the icons to `.sbox/thumbnails/rocketshoes/<name>.sent.png` (gitignored), otherwise the publisher ships its own prefab render.
+- Publishing: see Release below.
 - Look and sound: the worn prefab and `RocketShoesFx.csx`. The gauge is drawn on Sandbox's HUD, on the wearer's machine only.
 
 ## Run and check
 
-Use `sbox-cli` (`sbox-cli --skill sbox-cli` first).
+Use `sbox-cli` (`sbox-cli --skill sbox-cli` first). It is not on PATH: `<engine>\bin\managed\sbox-cli.exe`.
 
 - `sbox-cli --list` for the editor pid, then `sbox-cli --connect <pid> --call <tool> '<json>'`.
 - Compile check: after `editor_status` shows `IsCompiling` false, `read_console` with `minimumLevel` `Warn` must show no line naming a `.csx`.
@@ -62,3 +62,15 @@ Run in singleplayer, then hosted with a second player, from both sides:
 - The other player sees and hears the flames in the pair's color. Only the wearer sees the gauge.
 - Flame grows and trails off, pitch spools, light flickers, one shake per ignition.
 - A second pair replaces the first. Both players pressing E on one pickup: exactly one gets it.
+
+## Release
+
+The Workshop item is `3851710895` (`Metadata.WorkshopId`). Only a person can upload, from the editor; no CLI publishes.
+
+1. Compile check and the manual checklist pass. Commit and push `main`.
+2. Copy the icons, since `.sbox` is gitignored and the editor deletes the copies whenever an asset changes:
+   `Assets/rocketshoes/<name>.sent_c.t.png` -> `.sbox/thumbnails/rocketshoes/<name>.sent.png`, for `rocket_shoes`, `rocket_shoes_fuel`, `rocket_shoes_timed`.
+3. With the editor open, `sbox-cli --connect <pid> --call publishing_preview '{"publishUsedAssetsOnly": false}'`. The report must list all three `.sent_c.t.png` at the sizes of the copies, and no errors or warnings.
+4. In the editor: Project menu > Publish.., pick the existing Rocket Shoes item, keep the preview image (picking a new one replaces the animated GIF), write a change log, check the Files tab shows the three icons, upload.
+5. Confirm on Steam: `time_updated` is now and the size matches the preview (`ISteamRemoteStorage/GetPublishedFileDetails`, `publishedfileids[0]=3851710895`). If the `.sbproj` changed, commit it.
+6. GitHub release `vX.Y.Z` on `main`: attach `git archive --format=zip --prefix=rocket-shoes/ -o rocket-shoes-vX.Y.Z.zip HEAD -- . ':!workshop'` and follow the previous release's notes (Workshop link, what changed, download section).
