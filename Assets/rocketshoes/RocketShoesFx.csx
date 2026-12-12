@@ -184,7 +184,7 @@ public sealed class RocketShoesFx : Component
 		_root.Style.Opacity = _fade;
 		// Sandbox's own stack line: 10 units above the health box top, with its own fallback until the box is painted
 		Panel hudPanel = _root.Parent;
-		_root.Style.Bottom = Length.Pixels( Hud.StackBottom * hudPanel.ScaleFromScreen );
+		_root.Style.Bottom = Length.Pixels( Hud.VitalsTop * hudPanel.ScaleFromScreen );
 
 		var alpha = Shoes.Low ? MathX.Lerp( GaugeLowAlpha, GaugeFillAlpha, 0.5f + 0.5f * MathF.Sin( Time.Now * GaugeLowHz * MathF.Tau ) ) : GaugeFillAlpha;
 		var width = Length.Pixels( GaugeLength * MathX.Clamp( Shoes.Fraction, 0f, 1f ) );
