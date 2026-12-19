@@ -26,6 +26,8 @@ public sealed class RocketShoesFx : Component
 	const float GaugeFadeOut = 0.6f;
 	const float GaugeFadeIn = 0.15f;
 	const float MaxLoudness = 0.5f;   // the Volume slider's 1 maps to half the stock thruster loop level
+	const string LegsCopyName = "FPL Local Body Copy";   // the lower body "Legs for Sandbox" draws in first person, pushed back from the camera
+	const int LegsHookOrder = 2100;   // after that addon poses its copy at PrepareRender 2000
 
 	[RequireComponent] public RocketShoes Shoes { get; set; }
 	[Property] public GameObject LeftFlame { get; set; }
@@ -45,6 +47,13 @@ public sealed class RocketShoesFx : Component
 	float _fade = 1f;
 	float _idle;
 	int _seconds = -1;
+	IDisposable _legsHook;
+	Vector3 _legsOffset;
+
+	protected override void OnEnabled()
+	{
+		_legsHook = Scene.AddHook( GameObjectSystem.Stage.PrepareRender, LegsHookOrder, MeasureLegs, nameof( RocketShoesFx ), "Rocket shoes legs offset" );
+	}
 
 	protected override void OnStart()
 	{
@@ -68,6 +77,8 @@ public sealed class RocketShoesFx : Component
 		_sound?.Stop( StopFade );
 		_sound = null;
 		_root?.Delete();
+		_legsHook?.Dispose();
+		_legsHook = null;
 	}
 
 	protected override void OnDestroy()
@@ -75,6 +86,27 @@ public sealed class RocketShoesFx : Component
 		_sound?.Stop( StopFade );
 		_sound = null;
 		_root?.Delete();
+		_legsHook?.Dispose();
+		_legsHook = null;
+	}
+
+	/// Wearer only. Measures how far a first-person legs copy is drawn from the real body, in the same frame, so the flames can follow it.
+	void MeasureLegs()
+	{
+		_legsOffset = Vector3.Zero;
+		if ( IsProxy ) return;   // another wearer with the same model would match our own copy
+		PlayerController pc = GetComponentInParent<Player>()?.Controller;
+		SkinnedModelRenderer body = pc?.Renderer;
+		if ( !pc.IsValid() || !body.IsValid() || !body.SceneModel.IsValid() ) return;
+
+		foreach ( var go in Scene.Children )
+		{
+			if ( go.Name != LegsCopyName || go.IsDestroyed ) continue;   // a copy destroyed this frame stays valid but stops moving
+			SkinnedModelRenderer copy = go.GetComponent<SkinnedModelRenderer>();
+			if ( !copy.IsValid() || copy.Model != body.Model ) continue;   // the body copy, not a clothing copy
+			_legsOffset = go.WorldPosition - body.SceneModel.Transform.Position;
+			return;
+		}
 	}
 
 	protected override void OnUpdate()
@@ -127,13 +159,13 @@ public sealed class RocketShoesFx : Component
 			var left = body.GetBoneObject( "ankle_L" );
 			if ( left.IsValid() )
 			{
-				LeftFlame.WorldPosition = left.WorldPosition;
+				LeftFlame.WorldPosition = left.WorldPosition + _legsOffset;
 				LeftFlame.WorldRotation = rotation;
 			}
 			var right = body.GetBoneObject( "ankle_R" );
 			if ( right.IsValid() )
 			{
-				RightFlame.WorldPosition = right.WorldPosition;
+				RightFlame.WorldPosition = right.WorldPosition + _legsOffset;
 				RightFlame.WorldRotation = rotation;
 			}
 		}

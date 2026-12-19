@@ -39,6 +39,7 @@ Rocket Shoes: an [s&box](https://store.steampowered.com/app/590830) ([sbox.game]
 - From code, on the host: `RocketShoes.GiveTo( player, pickup )` (leaves the pickup alone) and `RocketShoes.RemoveFrom( player )`.
 - Publishing: see Release below.
 - Look and sound: the worn prefab and `RocketShoesFx.csx`. The gauge is drawn on Sandbox's HUD, on the wearer's machine only.
+- In first person the wearer's flames follow the legs the "Legs for Sandbox" addon draws, found by its object name (`LegsCopyName`). Without that addon the offset is zero.
 
 ## Run and check
 
